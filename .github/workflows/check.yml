@@ -1,0 +1,32 @@
+name: AquaTV checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test Java logic and HTTP server
+        run: sh tests/run.sh
+      - name: Check Android XML, JSON, PHP and JavaScript
+        run: |
+          python3 tests/check-project.py
+          find integrations -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Verify Gradle 8.7 wrapper
+        run: echo "cb0da6751c2b753a16ac168bb354870ebb1e162e9083f116729cec9c781156b8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+      - name: Install Android SDK components
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"'
+      - name: Build debug APK
+        run: sh ./gradlew --no-daemon :app:assembleDebug

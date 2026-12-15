@@ -1,0 +1,35 @@
+name: Device report / Отчёт об устройстве
+description: Report a bug or confirm compatibility / Ошибка или результат проверки
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: "No credentials, real URLs, IPs, serials or raw logs. Не публикуйте секреты и реальные адреса."
+  - type: input
+    id: device
+    attributes:
+      label: Device model, Android and AquaTV versions / Модель и версии
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Scenario / Сценарий
+      multiple: true
+      options:
+        - Boot / Загрузка
+        - Wake / Пробуждение
+        - HOME
+        - VLC
+        - Browser / Браузер
+        - Web / Веб
+        - Zabbix
+        - PHP
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Steps, expected and actual result / Шаги, ожидания и результат
+    validations:
+      required: true

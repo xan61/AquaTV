@@ -1,0 +1,20 @@
+{
+    "manifest_version": 2.0,
+    "type": "widget",
+    "id": "aquatv",
+    "namespace": "AquaTV",
+    "name": "AquaTV",
+    "author": "xan61",
+    "version": "0.1.0",
+    "description": "Управление экранами AquaTV 0.2.7 по локальному HTTP API.",
+    "widget": {
+        "size": {"width": 48, "height": 9},
+        "refresh_rate": 0,
+        "js_class": "CWidgetAquaTV"
+    },
+    "actions": {
+        "widget.aquatv.view": {"class": "WidgetView"},
+        "widget.aquatv.command": {"class": "Command", "layout": "layout.json"}
+    },
+    "assets": {"js": ["class.widget.js"], "css": ["widget.css"]}
+}

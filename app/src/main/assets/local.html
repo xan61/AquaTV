@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AquaTV · Управление экранами</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f7;color:#102e41;font:16px/1.5 system-ui,sans-serif}header,.row,#facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e41;color:white;padding:15px max(5%,(100% - 1120px)/2)}header b{font-size:23px;letter-spacing:-.7px}i{color:#4be4c5;font-style:normal}header span{opacity:.68}header button,#add{margin-left:auto}main{width:min(1120px,92%);margin:24px auto}h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:14px 0}h3{margin-top:24px}h2{overflow-wrap:anywhere}p,small,#counts{color:#526a79;font-size:14px}small{font-weight:650;letter-spacing:.05em}.grid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}.card,dialog{background:white;border:1px solid #d6e0e5;border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 6px 20px #102e4106}#login,dialog{width:min(420px,94%);margin:10vh auto}dialog::backdrop{background:#092537aa}strong{display:block;font:600 24px/1.7 monospace;margin-bottom:12px}button,input,select{font:inherit;border:1px solid #c9d8df;color:inherit;background:white;border-radius:10px;padding:10px 14px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600;font-size:14px;color:#16405b}button:hover{border-color:#008476}button:disabled{opacity:.52;cursor:default}.primary{background:#006c61;color:white;border-color:#006c61}.primary:hover{background:#00574c}label{display:block;margin:14px 0;font-weight:550;font-size:14px}input:not([type=checkbox]){width:100%;margin-top:5px;font-size:16px;font-weight:400}input[type=checkbox]{width:19px;height:19px;margin:0 9px 0 0;vertical-align:middle;accent-color:#007666}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#list button{width:100%;display:block;text-align:left;margin-top:10px;padding:15px;overflow-wrap:anywhere}#list small{display:block;margin-top:6px;letter-spacing:0;font-weight:400}#list .selected{background:#dcf6ef;border-color:#008574}#facts span,#online{background:#eef4f7;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}#online.live{background:#dcf6ef;color:#006359}#result{color:#006359;border-bottom:1px solid #dee8ed;padding-bottom:14px}#notice{background:#fff0d6;padding:14px;border-radius:10px;position:sticky;top:8px;z-index:2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e41;color:#def5f4;padding:12px;border-radius:10px;font-size:13px}.danger{color:#ae3243;margin-top:24px}#diff{color:#935100}article{min-width:0}@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:16px}#list{max-height:210px;overflow:auto}#add{margin-left:0}h1{font-size:26px}header{gap:7px}.row{gap:8px}#counts{font-size:13px}}
+main{max-width:740px}#login{margin:8vh auto}header{padding:12px 4%}#notice{background:#ffefc8}#detail #online{display:none}#result{font-weight:600}pre{max-height:340px;overflow:auto}#password{letter-spacing:2px}
+button{border-color:#66869a}
+button:enabled:hover,button:enabled:focus-visible{background:#ffd54a;color:#071926;border-color:#071926;outline:3px solid #071926;outline-offset:2px;box-shadow:0 0 0 2px white}
+button:enabled:active{background:#35e2c2;color:#071926}
+input:focus-visible,select:focus-visible{outline:3px solid #006c61;outline-offset:2px}
+</style></head>
+<body><header><b><i>▶</i> AquaTV</b><span>Настройки ТВ</span><button hidden id="exit">Выйти</button></header>
+<main><div id="notice" role="status" hidden></div>
+<form id="login" class="card"><small>ПРЯМОЙ ДОСТУП · 0.2.7</small><h1>Вход в AquaTV</h1><label>PIN из 6 цифр<input type="password" inputmode="numeric" id="password" minlength="6" maxlength="6" pattern="[0-9]{6}" autocomplete="off" autofocus required></label><p>PIN задаётся на приставке в разделе «Прямой веб-доступ». Сеанс действует 30 минут.</p><button class="primary">Войти</button></form>
+<section id="console" hidden>
+<article id="detail"><div class="card">
+<div class="row"><h2 id="title"></h2><span id="online"></span></div><p id="model"></p><div id="facts"></div><p id="result" aria-live="polite"></p>
+<form id="settings"><label>Название экрана<input id="name" maxlength="80" required></label>
+<label>Адрес потока<input type="password" autocomplete="off" id="url" maxlength="4096" placeholder="rtsp://… или udp://@…"></label>
+<div class="row"><button id="reveal" type="button">Показать URL</button><select id="channel" aria-label="Примеры UDP"><option value="">Примеры UDP</option></select></div>
+<label>Страница для браузера<input id="pageUrl" type="url" maxlength="4096" placeholder="https://…"></label>
+<div class="row"><button id="testVlc" type="button">Тест VLC с указанным потоком</button><button id="testBrowser" type="button">Тест браузера с указанной страницей</button></div>
+<h3>Автозапуск</h3><label>При включении и после сна <select id="mode"><option value="vlc">VLC · поток</option><option value="browser">Браузер · страница</option></select></label>
+<label><input id="enabled" type="checkbox">Контроллер автозапуска</label>
+<label><input id="boot" type="checkbox">После включения</label>
+<label><input id="wake" type="checkbox">После сна</label>
+<label><input id="retryNetwork" type="checkbox">Повторить запуск при возврате сети</label>
+<div class="two"><label>Загрузка, с<input type="number" id="bootDelay" min="0" max="120" required></label><label>Пробуждение, с<input type="number" id="wakeDelay" min="0" max="120" required></label></div>
+<p id="diff"></p>
+<div class="row"><button value="save" class="primary">Сохранить</button><button value="apply" id="apply">Сохранить и запустить</button><button id="reset" type="button">Перечитать</button></div>
+</form></div>
+<div class="card"><h3>Управление</h3><div class="row"><button id="play">Запустить выбранный режим</button><button id="cancel">Отменить отсчёт</button></div>
+<p>Команда VLC не подтверждает наличие изображения. HOME и системные разрешения меняются на телевизоре.</p>
+<details><summary>Последние события</summary><pre id="log"></pre></details>
+</div></article></section></main><script>'use strict';
+const $=id=>document.getElementById(id);
+let token='',base=-1,busy=false,dirty=false;
+const keys=['name','url','mode','pageUrl','enabled','boot','wake','retryNetwork','bootDelay','wakeDelay'];
+for(const a of ['1:5000','2:5000']){
+ const u='239.255.42.'+a;$('channel').add(new Option(u,'udp://@'+u));
+}
+function notice(s=''){$('notice').textContent=s;$('notice').hidden=!s;}
+async function api(action,data={}){
+ const headers={'Content-Type':'application/json'};if(token)headers.Authorization=token;
+ const res=await fetch('/'+action,{method:'POST',headers,body:JSON.stringify(data),cache:'no-store'});
+ if(res.status===429)throw Error('Пять неверных попыток. Повторите вход через 2 минуты.');
+ if(res.status===401){
+   if(action==='login')throw Error('Неверный PIN. Проверьте шесть цифр.');
+   location.reload();throw Error('Войдите снова');
+ }
+ const d=await res.json();if(!res.ok||d.error)throw Error(d.error||'Ошибка запроса');
+ return d;
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  token=(await api('login',$('password').value)).token;
+  $('password').value='';$('login').hidden=true;$('exit').hidden=false;$('console').hidden=false;
+  await run('state');
+ }catch(e){notice(e.message);$('password').select();}
+};
+$('exit').onclick=async()=>{try{await api('logout');}finally{location.reload();}};
+function change(){dirty=true;$('diff').textContent='Есть несохранённые изменения';$('result').textContent='';}
+$('settings').oninput=change;
+$('channel').onchange=()=>{if($('channel').value){$('url').value=$('channel').value;$('channel').value='';change();}};
+$('reveal').onclick=()=>{let f=$('url');f.type=f.type==='password'?'text':'password';$('reveal').textContent=f.type==='password'?'Показать URL':'Скрыть URL';};
+$('reset').onclick=()=>{if(!dirty||confirm('Заменить правки настройками с телевизора?'))run('state');};
+$('play').onclick=()=>run('play');$('cancel').onclick=()=>run('cancel');
+$('settings').onsubmit=e=>{e.preventDefault();run(e.submitter?.value||'save');};
+async function run(action){
+ if(busy)return;
+ let cfg={};
+ for(const k of keys){let f=$(k);cfg[k]=f.type==='checkbox'?f.checked:f.type==='number'?Number(f.value):f.value.trim();}
+ busy=true;notice();
+ const fields=document.querySelectorAll('#detail button,#detail input,#detail select');
+ fields.forEach(x=>x.disabled=true);
+ try{
+  const d=await api(action,{base,cfg,testUrl:action==='testBrowser'?cfg.pageUrl:cfg.url});
+  if(action==='state'||action==='save'||action==='apply'){
+   for(const k of keys){let f=$(k);if(f.type==='checkbox')f.checked=d.cfg[k];else f.value=d.cfg[k]??(k==='mode'?'vlc':'');}
+   base=d.revision;dirty=false;$('diff').textContent='';
+   $('url').type='password';$('reveal').textContent='Показать URL';
+  }
+  $('title').textContent=d.cfg.name||'Телевизор';
+  $('model').textContent=d.model+' · '+location.host+' · AquaTV 0.2.7';
+  $('facts').replaceChildren();
+  for(let text of [d.home?'HOME AquaTV':'Другой HOME',d.vlc?'VLC установлен':'VLC не найден',d.panel?'Центральная панель подключена':'Автономно',d.state]){
+   let s=document.createElement('span');s.textContent=text;$('facts').append(s);
+  }
+  $('result').textContent=d.result||'Настройки получены с устройства';
+  $('log').textContent=d.log.trim().split('\n').reverse().join('\n');
+  if(d.result)notice(d.result);
+ }catch(e){notice(e.message);}
+ finally{busy=false;fields.forEach(x=>x.disabled=false);}
+}
+
+for(const k of ['testVlc','testBrowser'])$(k).onclick=()=>run(k);
+</script></body></html>

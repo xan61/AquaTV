@@ -1,0 +1,12 @@
+{
+  "screens": [
+    {
+      "id": "tv01",
+      "label": "Demo TV",
+      "ip": "10.77.0.20",
+      "port": 8088,
+      "pin": "ЗАМЕНИТЬ",
+      "operators": []
+    }
+  ]
+}

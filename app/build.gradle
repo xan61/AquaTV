@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'dev.aquatv.launcher'
+ compileSdk 34
+ defaultConfig { applicationId 'dev.aquatv.launcher'; minSdk 28; targetSdk 34; versionCode 9; versionName '0.2.7' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

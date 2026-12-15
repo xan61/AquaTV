@@ -1,0 +1,17 @@
+name: Feature idea / Предложение
+description: Describe a use case / Опишите задачу
+title: "[Idea] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do? / Какую задачу хотите решить?
+      description: Use fictional examples. Уберите адреса, PIN и персональные данные.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected behaviour / Желаемое поведение
+    validations:
+      required: true
