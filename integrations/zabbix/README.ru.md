@@ -16,7 +16,7 @@ curl --noproxy '*' --max-time 5 -fsS http://10.77.0.20:8088/ | grep -o -m1 AquaT
 
 ## 1. Установите файлы
 
-Выполняйте команды из `integrations/zabbix` вне веб-каталога. Укажите корень именно обслуживаемого фронтенда, где находятся zabbix.php и modules. В зависимости от сборки это может быть /usr/share/zabbix/ui, /usr/share/zabbix или другой путь. Для Debian пример использует группу процесса PHP www-data.
+Выполняйте команды вне веб-каталога из папки с `aquatv.example.json` и `modules/`. Это корень распакованного архива виджета или `integrations/zabbix` в репозитории. Укажите корень именно обслуживаемого фронтенда, где находятся zabbix.php и modules. В зависимости от сборки это может быть /usr/share/zabbix/ui, /usr/share/zabbix или другой путь. Для Debian пример использует группу процесса PHP www-data.
 
 ```bash
 (
