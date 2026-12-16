@@ -41,6 +41,8 @@ The parser accepts UDP, RTP, RTSP(S) and HTTP(S) stream URLs. VLC handles decodi
 
 ## Development
 
+[Mobile and desktop workflow (RU)](docs/WORKFLOW.md) · [Status](docs/STATUS.md) · [Architecture](PROJECT_CONTEXT.md) · [Roadmap](ROADMAP.md) · [Test builds](https://github.com/xan61/AquaTV/actions/workflows/check.yml)
+
 Run `sh tests/run.sh` or `.\tests\run.ps1` with JDK 17. Tests use loopback and require no Android device. See [test plan](docs/TESTING.md), [contribution guide](CONTRIBUTING.md) and [change notes](CHANGELOG.md).
 
 ## License

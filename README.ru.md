@@ -36,6 +36,8 @@ AquaTV подходит для экранов с расписанием, рек�
 
 ## Разработка
 
+[Продолжить с телефона или ноутбука](docs/WORKFLOW.md) · [Статус](docs/STATUS.md) · [Архитектура](PROJECT_CONTEXT.md) · [План](ROADMAP.md) · [Тестовые сборки](https://github.com/xan61/AquaTV/actions/workflows/check.yml)
+
 Тесты на JDK 17 запускаются командой `sh tests/run.sh` или `.\tests\run.ps1`. Приставка для них не нужна. Подробнее в [плане проверки](docs/TESTING.md), [руководстве для участников](CONTRIBUTING.md) и [описании изменений](CHANGELOG.md).
 
 ## Лицензия
