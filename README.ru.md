@@ -1,8 +1,10 @@
 # AquaTV
 
-Автор [xan61](https://github.com/xan61) · [MIT](LICENSE)
+Соавторы [xan61](https://github.com/xan61) и ChatGPT · [MIT](LICENSE)
 
 **Автозапуск видеопотока или веб-страницы при включении Android TV и после сна.**
+
+**100% вайбкодинг.** Я описывал, как должны работать экраны, проверял AquaTV на реальном оборудовании и рассказывал, что пошло не так. Весь код проекта написал ChatGPT. Сам я не написал ни строчки. — xan61
 
 [English](README.md) · [Настройка с пульта](docs/SETUP.md) · [Виджет Zabbix](integrations/zabbix/README.ru.md) · [Безопасность](SECURITY.md)
 

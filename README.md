@@ -1,8 +1,10 @@
 # AquaTV
 
-Author [xan61](https://github.com/xan61) · [MIT](LICENSE)
+Co-authors [xan61](https://github.com/xan61) and ChatGPT · [MIT](LICENSE)
 
 **Start a video stream or a web dashboard when an Android TV box boots or wakes up.**
+
+**100% vibe-coded.** I described how the screens should work, tested AquaTV on real hardware and reported what went wrong. ChatGPT wrote every line of the project code. I didn’t write a single line myself. — xan61
 
 [По-русски](README.ru.md) · [Device setup](docs/SETUP.md) · [Zabbix widget](integrations/zabbix/README.md) · [Security](SECURITY.md)
 

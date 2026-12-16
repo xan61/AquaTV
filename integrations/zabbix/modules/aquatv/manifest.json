@@ -4,7 +4,7 @@
     "id": "aquatv",
     "namespace": "AquaTV",
     "name": "AquaTV",
-    "author": "xan61",
+    "author": "xan61, ChatGPT",
     "version": "0.1.0",
     "description": "Управление экранами AquaTV 0.2.7 по локальному HTTP API.",
     "widget": {
